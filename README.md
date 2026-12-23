@@ -18,7 +18,7 @@ Add this to `.pre-commit-config.yaml`:
 ```yaml
 repos:
   - repo: https://github.com/marcsanz-dev/djlint-rs-pre-commit
-    rev: v0.1.1
+    rev: v0.1.2
     hooks:
       - id: djlint-rs-reformat-django
       - id: djlint-rs-django
