@@ -1,0 +1,33 @@
+name: Update
+
+# Follows the releases of djlint-rs: a new version on PyPI becomes a commit and
+# a tag here, once its hooks have been tried.
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: update
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - id: update
+        run: echo "version=$(uv run --no-project python update.py)" >> "$GITHUB_OUTPUT"
+      - if: steps.update.outputs.version != ''
+        env:
+          VERSION: ${{ steps.update.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update djlint-rs to $VERSION"
+          uv run --no-project --with pre-commit python test.py
+          git tag "v$VERSION"
+          git push origin HEAD "v$VERSION"

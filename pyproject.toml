@@ -1,0 +1,14 @@
+# pre-commit installs this folder as a Python package. The package is empty:
+# all it does is ask for djlint-rs, which PyPI has already built.
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "djlint-rs-pre-commit"
+version = "0.0.0"
+requires-python = ">=3.8"
+dependencies = ["djlint-rs==0.1.1"]
+
+[tool.setuptools]
+py-modules = []
